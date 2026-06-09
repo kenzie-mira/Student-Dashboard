@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Nunito:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Student Dashboard</title>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <section class="sidebar-main">
+                <header>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Student Records</h3>
+                </header>
+                <ul>
+                    <li class="active"><i class="fa-solid fa-th-large"></i> Dashboard</li>
+                    <li><i class="fa-solid fa-users"></i> All Students</li>
+                    <li><i class="fa-solid fa-chart-bar"></i> Statstics</li>
+                    <li><i class="fa-solid fa-cog"></i> Settings</li>
+                </ul>
+            </section>
+            <section class="">
+                <div class="sidebar-rectangle">
+                    <img src="/graduationcap.png" alt="">
+                    <h2>Better data, better decisions</h2>
+                    <p>track student performance with ease</p>
+                </div>
+            </section>
+        </aside>
+        <main>
+            <header class="main-header">
+                <div class="header-text">
+                    <h1>Dashboard</h1>
+                    <p>Overview of all student records and performance.</p>
+                </div>
+                <div class="searchbars">
+                    <div class="searchbar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-students" placeholder="Search student...">
+                    </div>
+                    <button id="open-modal-btn" class="add-btn"><i class="fa-solid fa-plus"></i>Add Student</button>
+                    <div id="student-modal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Add New Student</h2>
+                                <span class="close-btn">&times;</span>
+                            </div>
+                            <form id="add-student-form">
+                                <div class="input-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="new-student-name" placeholder="e.g. Miracle Chukwudi"
+                                        required>
+                                </div>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>Age</label>
+                                        <input type="number" id="new-student-age" placeholder="20" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Score (%)</label>
+                                        <input type="number" id="new-student-score" placeholder="85" min="0" max="100"
+                                            required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="save-btn">Save Student</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon purple">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="info">
+                            <p>Total Students</p>
+                            <h3 id="total-students-count">0</h3>
+                            <small>All registered students</small>
+                        </div>
+                        <div class="spark-wrap purple-bg">
+                            <svg class="sparkline" width="70" height="24" viewBox="0 0 70 24">
+                                <polyline fill="none" stroke="#c2a0f9" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" points="0, 18 12, 16 24, 17 36, 10 48, 12 60, 7 70, 11">
+                                </polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon green">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="info">
+                            <p>Average Score</p>
+                            <h3 id="average-score-value">0%</h3>
+                            <small>Class average score</small>
+                        </div>
+                        <div class="spark-wrap purple-bg">
+                            <svg class="sparkline" width="70" height="24" viewBox="0 0 70 24">
+                                <polyline fill="none" stroke="#95d6b4" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" points="0, 20 12, 20 24, 24 36, 12 48, 15 60, 11 70, 11">
+                                </polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon orange">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="info">
+                            <p>Highest Score</p>
+                            <h3 id="highest-score-value">0%</h3>
+                            <small>Best Performance</small>
+                        </div>
+                        <div class="spark-wrap purple-bg">
+                            <svg class="sparkline" width="70" height="24" viewBox="0 0 70 24">
+                                <polyline fill="none" stroke="#f9c053" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" points="0, 19 12, 20 24, 10 36, 24 48, 13 60, 8 70, 11">
+                                </polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon pink">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div class="info">
+                            <p>Lowest Score</p>
+                            <h3 id="lowest-score-value">0%</h3>
+                            <small>Lowest Performance</small>
+                        </div>
+                        <div class="spark-wrap purple-bg">
+                            <svg class="sparkline" width="70" height="24" viewBox="0 0 70 24">
+                                <polyline fill="none" stroke="#f15887" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" points="0, 17 12, 24 24, 7 36, 24 48, 14 60, 14 70, 11">
+                                </polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="table-section">
+                <header class="table-header">
+                    <div class="table-header-text">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <h2>Student Records</h2>
+                    </div>
+                    <div class="table-header-selection">
+                        <select name="All Grades" id="grade-selection">
+                            <option value="grade">All Grades</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="F">F</option>
+                        </select>
+                        <select name="options" id="option-selection">
+                            <option value="value">Sort by</option>
+                            <option value="highest">Highest</option>
+                            <option value="lowest">Lowest</option>
+                        </select>
+                    </div>
+                </header>
+                <table>
+                    <thead>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Age</th>
+                        <th>Score</th>
+                        <th>Grade</th>
+                        <th>Performance</th>
+                        <th></th>
+                    </thead>
+                    <tbody id="student-table-body"></tbody>
+                </table>
+            </section>
+            <section class="analytics-grid">
+
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Grade Distribution</h3>
+                    </div>
+                    <div class="chart-container-split">
+                        <div class="donut-chart-box">
+                            <div id="gradeDonutChart" class="donut-ring">
+                                <div class="donut-center-text">
+                                    <h2 id="donut-total-text">0</h2>
+                                    <p>Students</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="legend-column">
+                            <div class="legend-row">
+                                <div class="legend-label-group">
+                                    <span class="dot status-a"></span>
+                                    <span class="grade-text">A (70-100%)</span>
+                                </div>
+                                <span class="student-count"><span id="count-A">3</span> students</span>
+                            </div>
+                            <div class="legend-row">
+                                <div class="legend-label-group">
+                                    <span class="dot status-b"></span>
+                                    <span class="grade-text">B (60-69%)</span>
+                                </div>
+                                <span class="student-count"><span id="count-B">4</span> students</span>
+                            </div>
+                            <div class="legend-row">
+                                <div class="legend-label-group">
+                                    <span class="dot status-c"></span>
+                                    <span class="grade-text">C (50-59%)</span>
+                                </div>
+                                <span class="student-count"><span id="count-C">2</span> students</span>
+                            </div>
+                            <div class="legend-row">
+                                <div class="legend-label-group">
+                                    <span class="dot status-d"></span>
+                                    <span class="grade-text">D (40-49%)</span>
+                                </div>
+                                <span class="student-count"><span id="count-D">2</span> students</span>
+                            </div>
+                            <div class="legend-row">
+                                <div class="legend-label-group">
+                                    <span class="dot status-f"></span>
+                                    <span class="grade-text">F (0-39%)</span>
+                                </div>
+                                <span class="student-count"><span id="count-F">1</span> student</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card wide-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <h3>Performance Overview</h3>
+                    </div>
+                    <div class="overview-container">
+
+                        <div class="overview-row">
+                            <div class="row-info">
+                                <span>Exemplary (85-100%)</span>
+                                <span id="text-exemplary" class="count-badge">0 students</span>
+                            </div>
+                            <div class="overview-track">
+                                <div id="bar-exemplary" class="overview-fill tier-exemplary"></div>
+                            </div>
+                        </div>
+
+                        <div class="overview-row">
+                            <div class="row-info">
+                                <span>Proficient (70-84%)</span>
+                                <span id="text-proficient" class="count-badge">0 students</span>
+                            </div>
+                            <div class="overview-track">
+                                <div id="bar-proficient" class="overview-fill tier-proficient"></div>
+                            </div>
+                        </div>
+
+                        <div class="overview-row">
+                            <div class="row-info">
+                                <span>Developing (50-69%)</span>
+                                <span id="text-developing" class="count-badge">0 students</span>
+                            </div>
+                            <div class="overview-track">
+                                <div id="bar-developing" class="overview-fill tier-developing"></div>
+                            </div>
+                        </div>
+
+                        <div class="overview-row">
+                            <div class="row-info">
+                                <span>Critical Focus (50%)</span>
+                                        <span id="text-critical" class="count-badge">0 students</span>
+                            </div>
+                            <div class="overview-track">
+                                <div id="bar-critical" class="overview-fill tier-critical"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="analytics-card spotlight-card">
+                    <div class="card-header">
+                        <h3>Top Performer</h3>
+                    </div>
+                    <div class="spotlight-content">
+                        <div class="trophy-badge">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h2 id="top-student-name"></h2>
+                        <h1 id="top-student-score"></h1>
+                        <span class="badge badge-success">Excellent!</span>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+</body>
+
+<script src="script.js"></script>
+
+</html>
